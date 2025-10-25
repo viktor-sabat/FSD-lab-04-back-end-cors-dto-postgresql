@@ -1,43 +1,41 @@
 package be.ucll.fullstack.lab4.model;
 
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
+import java.util.HashSet;
+import java.util.Set;
 
-    public class Lecturer {
 
-        private Long id;
+@Entity
+public class Lecturer {
 
-        @NotNull
-        private String expertise;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-        @NotNull
-        private String name;
+    @NotNull
+    private String name;
 
-        protected Lecturer() {}
+    private String expertise;
 
-        public Lecturer(String name, String expertise) {
-            this.name = name;
-            this.expertise = expertise;
-        }
+    @ManyToMany(mappedBy = "lecturers")
+    private Set<Course> courses = new HashSet<>();
 
-        public Long getId() {
-            return id;
-        }
+    protected Lecturer() {}
 
-        public String getName() {
-            return name;
-        }
-
-        public void setName( String name) {
-            this.name = name;
-        }
-
-        public String getExpertise() {
-            return expertise;
-        }
-
-        public void setExpertise(String expertise) {
-            this.expertise = expertise;
-        }
-
+    public Lecturer(String name, String expertise) {
+        this.name = name;
+        this.expertise = expertise;
     }
+
+    public Long getId() { return id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getExpertise() { return expertise; }
+    public void setExpertise(String expertise) { this.expertise = expertise; }
+
+    public Set<Course> getCourses() { return courses; }
+}
