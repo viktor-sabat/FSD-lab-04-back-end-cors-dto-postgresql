@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/courses")
+@RequestMapping("/lecturers")
 public class LecturerController {
 
     @GetMapping

@@ -16,6 +16,7 @@ import jakarta.validation.constraints.NotNull;
         protected Lecturer() {}
 
         public Lecturer(String name, String expertise) {
+            this.name = name;
             this.expertise = expertise;
         }
 
