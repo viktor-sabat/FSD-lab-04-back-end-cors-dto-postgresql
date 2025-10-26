@@ -1,5 +1,6 @@
 package be.ucll.fullstack.lab4.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import java.util.Set;
 import java.util.HashSet;
@@ -16,6 +17,7 @@ public class Course {
     private int credits;
 
     @ManyToMany
+    @JsonBackReference
     @JoinTable(
             name = "course_lecturer",
             joinColumns = @JoinColumn(name = "course_id"),

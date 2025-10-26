@@ -29,8 +29,17 @@ public class CourseService {
     }
 
     public void deleteCourse(Long id) {
-        courseRepository.deleteById(id);
+        Course course = courseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Course not found"));
+
+        // Remove the course from all lecturers teaching it
+        for (Lecturer lecturer : course.getLecturers()) {
+            lecturer.getCourses().remove(course);
+        }
+
+        courseRepository.delete(course);
     }
+
 
     public Optional<Course> getCourseById(Long id) {
         return courseRepository.findById(id);

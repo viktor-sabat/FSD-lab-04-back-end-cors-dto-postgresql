@@ -25,6 +25,17 @@ public class LecturerService {
     }
 
     public Lecturer upsertLecturer(Lecturer lecturer) {
-        return lecturerRepository.save(lecturer);
+        if (lecturer.getId() != null && lecturerRepository.existsById(lecturer.getId())) {
+
+            // Update existing lecturer
+            Lecturer existing = lecturerRepository.findById(lecturer.getId()).get();
+            existing.setName(lecturer.getName());
+            existing.setExpertise(lecturer.getExpertise());
+            return lecturerRepository.save(existing);
+
+        } else {
+            // Insert new lecturer
+            return lecturerRepository.save(lecturer);
+        }
     }
 }

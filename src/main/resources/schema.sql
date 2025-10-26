@@ -1,3 +1,9 @@
+DROP TABLE IF EXISTS app_user;
+DROP TABLE IF EXISTS course_lecturer;
+DROP TABLE IF EXISTS lecturer;
+DROP TABLE IF EXISTS course;
+
+
 CREATE TABLE app_user (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,

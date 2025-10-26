@@ -1,5 +1,6 @@
 package be.ucll.fullstack.lab4.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
@@ -20,6 +21,7 @@ public class Lecturer {
     private String expertise;
 
     @ManyToMany(mappedBy = "lecturers")
+    @JsonManagedReference
     private Set<Course> courses = new HashSet<>();
 
     protected Lecturer() {}
